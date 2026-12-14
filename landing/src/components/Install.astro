@@ -1,19 +1,15 @@
 ---
 import { meta } from '../data/meta.js'
-const steps = [
-  { label: 'iPhone', body: 'Apri Bacco in Safari → Condividi → "Aggiungi alla schermata Home".' },
-  { label: 'Android', body: 'Apri Bacco in Chrome → menu ⋮ → "Installa app".' },
-  { label: 'Computer', body: "Chrome o Edge → icona di installazione nella barra degli indirizzi." },
-]
+import { ui } from '../data/i18n.js'
+const { lang = 'it' } = Astro.props
+const t = ui[lang].install
+const steps = t.steps
 ---
-
 <section class="section" id="installa">
   <div class="container">
-    <span class="eyebrow">Installazione</span>
-    <h2 class="section-title">Mettila sulla Home.</h2>
-    <p class="section-sub">
-      Nessuno store: è una PWA. Una volta installata si apre come un'app e funziona anche in cantina, senza campo.
-    </p>
+    <span class="eyebrow">{t.eyebrow}</span>
+    <h2 class="section-title">{t.title}</h2>
+    <p class="section-sub">{t.sub}</p>
     <div class="grid-3">
       {
         steps.map((s) => (
@@ -25,7 +21,7 @@ const steps = [
       }
     </div>
     <p class="go">
-      <a class="btn btn-primary" href={meta.appUrl} rel="noopener noreferrer" target="_blank">Apri Bacco</a>
+      <a class="btn btn-primary" href={meta.appUrl} rel="noopener noreferrer" target="_blank">{t.open}</a>
     </p>
   </div>
 </section>

@@ -1,27 +1,24 @@
 ---
 import { meta } from '../data/meta.js'
+import { ui } from '../data/i18n.js'
+const { lang = 'it' } = Astro.props
+const t = ui[lang]
 const base = import.meta.env.BASE_URL
 ---
-
 <section class="hero" id="top">
   <div class="container hero-inner">
     <div class="copy">
       <p class="pills">
-        <span>PWA</span><span>Offline</span><span>Open source</span><span>Dati solo sul telefono</span>
+        {t.hero.pills.map((p) => <span>{p}</span>)}
       </p>
-      <h1>{meta.tagline}</h1>
-      <p class="sub">
-        Bacco è il diario dei vini e delle birre che bevi: foto dell'etichetta, punteggio,
-        analisi organolettica, con cosa l'hai mangiato e dove eri. Funziona senza rete e
-        non manda i tuoi dati da nessuna parte.
-      </p>
+      <h1>{t.tagline}</h1>
+      <p class="sub">{t.hero.sub}</p>
       <div class="cta">
-        <a class="btn btn-primary" href={meta.appUrl} rel="noopener noreferrer" target="_blank">Apri Bacco</a>
-        <a class="btn btn-secondary" href={meta.githubUrl} rel="noopener noreferrer" target="_blank">Codice su GitHub</a>
+        <a class="btn btn-primary" href={meta.appUrl} rel="noopener noreferrer" target="_blank">{t.hero.primary}</a>
+        <a class="btn btn-secondary" href={meta.githubUrl} rel="noopener noreferrer" target="_blank">{t.hero.secondary}</a>
       </div>
-      <p class="note">Gratis, senza account. Installala sulla schermata Home in due tocchi.</p>
+      <p class="note">{t.hero.note}</p>
     </div>
-
     <div class="phones" aria-hidden="true">
       <img class="phone back" src={`${base}screens/dettaglio-dark.png`} alt="" width="390" height="844" />
       <img class="phone front" src={`${base}screens/registro-dark.png`} alt="" width="390" height="844" />

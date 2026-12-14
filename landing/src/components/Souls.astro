@@ -1,43 +1,20 @@
 ---
 // Le tre anime dell'app: le tre schede della Home (Diario, Cantina, Wishlist) e come una
 // bottiglia passa dall'una all'altra.
+import { ui } from '../data/i18n.js'
+const { lang = 'it' } = Astro.props
+const t = ui[lang].souls
 const base = import.meta.env.BASE_URL
-
-const souls = [
-  {
-    key: 'diario',
-    name: 'Diario',
-    when: 'Quello che hai bevuto',
-    body: 'Ogni bottiglia aperta, con foto, punteggio, aromi e il posto dove eri. Raggruppato per mese, da cercare per nome, vitigno o abbinamento.',
-    action: 'Salva bevuta',
-  },
-  {
-    key: 'cantina',
-    name: 'Cantina',
-    when: 'Quello che hai in casa',
-    body: "Quante bottiglie ti restano di ogni etichetta, con il registro di entrate e uscite. Tocchi Stappa e, al primo stappo, Bacco ti chiede com'è.",
-    action: 'Stappa',
-  },
-  {
-    key: 'wishlist',
-    name: 'Wishlist',
-    when: 'Quello che vuoi provare',
-    body: "Il vino che ti ha consigliato un amico, la birra vista in enoteca: nome, produttore, annata, chi te l'ha detto e il link alla scheda tecnica.",
-    action: "L'ho provato",
-  },
-]
+const souls = t.items
 ---
-
 <section class="section" id="anime">
   <div class="container souls-inner">
     <div>
-      <span class="eyebrow">Tre anime</span>
-      <h2 class="section-title">Bevuto, in casa, da provare.</h2>
+      <span class="eyebrow">{t.eyebrow}</span>
+      <h2 class="section-title">{t.title}</h2>
       <p class="section-sub">
-        Tre schede nella Home, ognuna con il suo numero. Una bottiglia passa dall'una all'altra con un tocco:
-        dalla Wishlist al Diario con <strong>L'ho provato</strong>, dalla Cantina al Diario con <strong>Stappa</strong>.
+        {t.subBefore}<strong>{t.tried}</strong>{t.subMid}<strong>{t.uncork}</strong>.
       </p>
-
       <ol class="souls">
         {
           souls.map((s) => (
@@ -56,7 +33,7 @@ const souls = [
     <img
       class="shot"
       src={`${base}screens/wishlist-dark.png`}
-      alt="La scheda Wishlist della Home con cinque vini e birre da provare"
+      alt={t.alt}
       width="390"
       height="844"
       loading="lazy"

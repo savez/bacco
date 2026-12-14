@@ -1,16 +1,14 @@
 ---
-const points = [
-  { title: 'Tutto sul telefono', body: 'Bottiglie, foto, note e luoghi vivono nel database del browser. Nessun account, nessun cloud.' },
-  { title: 'Nessun tracciamento', body: 'Niente analytics né pubblicità. La rete serve solo a disegnare la mappa.' },
-  { title: 'Il backup è tuo', body: 'Esporta tutto in JSON con le foto o in CSV per il foglio di calcolo. Bacco ti ricorda di farlo ogni 30 giorni.' },
-]
+import { ui } from '../data/i18n.js'
+const { lang = 'it' } = Astro.props
+const t = ui[lang].privacy
+const points = t.items
 ---
-
 <section class="section" id="privacy">
   <div class="container">
-    <span class="eyebrow">Privacy</span>
-    <h2 class="section-title">I tuoi bicchieri sono affari tuoi.</h2>
-    <p class="section-sub">Bacco non ha un server: non c'è niente da violare, vendere o perdere.</p>
+    <span class="eyebrow">{t.eyebrow}</span>
+    <h2 class="section-title">{t.title}</h2>
+    <p class="section-sub">{t.sub}</p>
     <div class="grid-3">
       {
         points.map((p) => (
