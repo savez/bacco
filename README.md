@@ -4,6 +4,8 @@
   <img src="docs/banner.png" alt="Bacco — il tuo registro di vini e birre, offline e privato" width="100%" />
 </p>
 
+**Italiano** · [English](README.en.md)
+
 [![CI](https://github.com/savez/bacco/actions/workflows/ci.yml/badge.svg)](https://github.com/savez/bacco/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/savez/bacco?label=release)](https://github.com/savez/bacco/releases)
 [![App](https://img.shields.io/website?url=https%3A%2F%2Fbacco-8in8.onrender.com&label=app&up_message=online&down_message=offline)](https://bacco-8in8.onrender.com)
