@@ -1,6 +1,9 @@
 ---
 // Stesso invito della card in Impostazioni dell'app.
 import { meta } from '../data/meta.js'
+import { ui } from '../data/i18n.js'
+const { lang = 'it' } = Astro.props
+const t = ui[lang].support
 ---
 
 <div class="support">
@@ -14,14 +17,11 @@ import { meta } from '../data/meta.js'
     </svg>
   </span>
   <div class="body">
-    <span class="eyebrow">Un progetto indipendente di {meta.authorHandle}</span>
-    <h2>Offrimi una birra o un vino.</h2>
-    <p>
-      Bacco è gratis, open source e senza pubblicità: lo sviluppo nel tempo libero.
-      Se ti piace, un brindisi aiuta.
-    </p>
+    <span class="eyebrow">{t.eyebrow} {meta.authorHandle}</span>
+    <h2>{t.title}</h2>
+    <p>{t.text}</p>
   </div>
-  <a class="cta" href={meta.supportUrl} rel="noopener noreferrer" target="_blank">Offrimi da bere</a>
+  <a class="cta" href={meta.supportUrl} rel="noopener noreferrer" target="_blank">{t.cta}</a>
 </div>
 
 <style>

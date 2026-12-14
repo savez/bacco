@@ -1,0 +1,77 @@
+---
+import '@fontsource/big-shoulders-stencil-display/latin-700'
+import '@fontsource/atkinson-hyperlegible-next/latin-400'
+import '@fontsource/atkinson-hyperlegible-next/latin-700'
+import '../styles/global.css'
+
+import Nav from '../components/Nav.astro'
+import Hero from '../components/Hero.astro'
+import Souls from '../components/Souls.astro'
+import Features from '../components/Features.astro'
+import Rating from '../components/Rating.astro'
+import Privacy from '../components/Privacy.astro'
+import Install from '../components/Install.astro'
+import OpenSource from '../components/OpenSource.astro'
+import Substack from '../components/Substack.astro'
+import Support from '../components/Support.astro'
+import Footer from '../components/Footer.astro'
+import { meta } from '../data/meta.js'
+import { ui } from '../data/i18n.js'
+
+const { lang = 'it' } = Astro.props
+const t = ui[lang]
+const base = import.meta.env.BASE_URL
+const itUrl = new URL(base, Astro.site).href
+const enUrl = new URL(`${base}en/`, Astro.site).href
+const pageUrl = lang === 'en' ? enUrl : itUrl
+const ogImage = new URL(`${base}og.png`, Astro.site).href
+---
+
+<!doctype html>
+<html lang={t.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1C1613" />
+    <title>{meta.appName} — {t.tagline}</title>
+    <meta name="description" content={t.description} />
+    <link rel="canonical" href={pageUrl} />
+    <link rel="alternate" hreflang="it" href={itUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={itUrl} />
+    <meta name="author" content="savez (https://github.com/savez)" />
+    <link rel="author" href="https://github.com/savez" />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={`${meta.appName} — ${t.tagline}`} />
+    <meta property="og:description" content={t.description} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'it_IT'} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <Nav lang={lang} />
+    <main>
+      <Hero lang={lang} />
+      <div class="hoop"></div>
+      <Souls lang={lang} />
+      <Features lang={lang} />
+      <Rating lang={lang} />
+      <Privacy lang={lang} />
+      <div class="hoop"></div>
+      <Install lang={lang} />
+      <OpenSource lang={lang} />
+      <!-- Newsletter e sostegno affiancati: due inviti dell'autore, una sola sezione. -->
+      <section class="section" id="sostieni">
+        <div class="container invites">
+          <Substack lang={lang} />
+          <Support lang={lang} />
+        </div>
+      </section>
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

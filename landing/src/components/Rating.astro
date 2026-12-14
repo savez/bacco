@@ -1,21 +1,19 @@
 ---
 import Bottles from './Bottles.astro'
-import { ratingLevels } from '../data/meta.js'
+import { ui } from '../data/i18n.js'
+const { lang = 'it' } = Astro.props
+const t = ui[lang].rating
 const base = import.meta.env.BASE_URL
 ---
-
 <section class="section rating" id="punteggio">
   <div class="container rating-inner">
     <div>
-      <span class="eyebrow">Il punteggio</span>
-      <h2 class="section-title">Cinque bottiglie, non cinque stelle.</h2>
-      <p class="section-sub">
-        Ogni livello ha una descrizione fissa, così il tuo "4" di oggi vale quanto quello di un anno fa.
-        Calici per il vino, boccali dorati per la birra.
-      </p>
+      <span class="eyebrow">{t.eyebrow}</span>
+      <h2 class="section-title">{t.title}</h2>
+      <p class="section-sub">{t.sub}</p>
       <ol class="levels">
         {
-          ratingLevels.map((l) => (
+          t.levels.map((l) => (
             <li>
               <Bottles value={l.value} type={l.value % 2 ? 'wine' : 'beer'} />
               <div>
@@ -30,7 +28,7 @@ const base = import.meta.env.BASE_URL
     <img
       class="shot"
       src={`${base}screens/condividi-dark.png`}
-      alt="La card da condividere di un Barolo con punteggio 5 su 5"
+      alt={t.alt}
       width="390"
       height="844"
       loading="lazy"

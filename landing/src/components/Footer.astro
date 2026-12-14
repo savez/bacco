@@ -2,6 +2,10 @@
 // Piede comune alle landing di @savez: stesse tre colonne, stessa firma
 // dell'autore e la stessa lista dei progetti, ognuna nel proprio stile.
 import { meta, projects } from '../data/meta.js'
+import { ui } from '../data/i18n.js'
+const { lang = 'it' } = Astro.props
+const t = ui[lang].footer
+const what = ui[lang].projects
 
 const base = import.meta.env.BASE_URL
 const others = projects.filter((p) => p.id !== 'bacco')
@@ -16,24 +20,24 @@ const ext = { rel: 'noopener noreferrer', target: '_blank' }
           <img src={`${base}favicon.svg`} alt="" width="28" height="28" />
           <span>{meta.appName}</span>
         </a>
-        <p>Bottiglie, foto e note restano nel browser del telefono. Nessun account, nessun server, nessun tracciamento.</p>
+        <p>{t.about}</p>
       </div>
       <nav aria-labelledby="footer-progetto">
-        <h2 id="footer-progetto">Progetto</h2>
+        <h2 id="footer-progetto">{t.project}</h2>
         <ul>
-          <li><a href={meta.githubUrl} {...ext}>Codice sorgente</a></li>
-          <li><a href={meta.releasesUrl} {...ext}>Novità</a></li>
-          <li><a href={meta.contributingUrl} {...ext}>Contribuire</a></li>
-          <li><a href={meta.issuesUrl} {...ext}>Segnala un problema</a></li>
+          <li><a href={meta.githubUrl} {...ext}>{t.projectLinks[0]}</a></li>
+          <li><a href={meta.releasesUrl} {...ext}>{t.projectLinks[1]}</a></li>
+          <li><a href={meta.contributingUrl} {...ext}>{t.projectLinks[2]}</a></li>
+          <li><a href={meta.issuesUrl} {...ext}>{t.projectLinks[3]}</a></li>
         </ul>
       </nav>
       <nav aria-labelledby="footer-sostieni">
-        <h2 id="footer-sostieni">Sostieni</h2>
+        <h2 id="footer-sostieni">{t.support}</h2>
         <ul>
-          <li><a href={meta.supportUrl} {...ext}>Offrimi una birra o un vino</a></li>
-          <li><a href={meta.starsUrl} {...ext}>Metti una stella</a></li>
-          <li><a href={meta.securityUrl} {...ext}>Segnala una vulnerabilità</a></li>
-          <li><a href={meta.licenseUrl} {...ext}>Licenza MIT</a></li>
+          <li><a href={meta.supportUrl} {...ext}>{t.supportLinks[0]}</a></li>
+          <li><a href={meta.starsUrl} {...ext}>{t.supportLinks[1]}</a></li>
+          <li><a href={meta.securityUrl} {...ext}>{t.supportLinks[2]}</a></li>
+          <li><a href={meta.licenseUrl} {...ext}>{t.supportLinks[3]}</a></li>
         </ul>
       </nav>
     </div>
@@ -43,17 +47,17 @@ const ext = { rel: 'noopener noreferrer', target: '_blank' }
         <img src={`${base}progetti/savez.jpg`} alt="" width="48" height="48" loading="lazy" />
         <span>
           <strong>{meta.authorHandle}</strong>
-          <span>Autore e contributor principale</span>
+          <span>{t.authorRole}</span>
         </span>
       </a>
       <div class="others">
-        <p>Altri progetti di {meta.authorHandle}</p>
+        <p>{t.others} {meta.authorHandle}</p>
         <ul>
           {others.map((p) => (
             <li>
               <a href={p.url} {...ext}>
                 <img src={`${base}${p.icon}`} alt="" width="28" height="28" loading="lazy" />
-                <span><strong>{p.name}</strong><span>{p.what}</span></span>
+                <span><strong>{p.name}</strong><span>{what[p.id]}</span></span>
               </a>
             </li>
           ))}
@@ -62,8 +66,8 @@ const ext = { rel: 'noopener noreferrer', target: '_blank' }
     </div>
 
     <p class="legal">
-      <span>{meta.appName} v{meta.version}. Bevi responsabilmente.</span>
-      <span>Fatto da <a href={meta.authorUrl} {...ext}>{meta.authorHandle}</a>, rilasciato con licenza MIT</span>
+      <span>{meta.appName} v{meta.version}. {t.legalBefore}</span>
+      <span>{t.madeBy} <a href={meta.authorUrl} {...ext}>{meta.authorHandle}</a>{t.madeAfter}</span>
     </p>
   </div>
 </footer>

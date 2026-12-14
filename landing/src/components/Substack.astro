@@ -4,24 +4,24 @@
 // Qui è un'etichetta da bottiglia: prima annata, color vino (--feccia), per
 // non fare il gemello del sostegno che è color luppolo.
 import { meta } from '../data/meta.js'
+import { ui } from '../data/i18n.js'
+const { lang = 'it' } = Astro.props
+const t = ui[lang].substack
 ---
 
 <a class="label" id="substack" href={`${meta.substackUrl}/subscribe`} rel="noopener noreferrer" target="_blank">
   <span class="stamp" aria-hidden="true">
-    <span class="stamp-top">Annata</span>
+    <span class="stamp-top">{t.stampTop}</span>
     <span class="stamp-year">2026</span>
-    <span class="stamp-bottom">N° 1</span>
+    <span class="stamp-bottom">{t.stampBottom}</span>
   </span>
   <span class="body">
-    <span class="eyebrow">La newsletter di {meta.authorHandle} · su Substack</span>
-    <span class="title">SMZstudio, appena stappata.</span>
-    <span class="text">
-      Racconto come nascono Bacco e gli altri progetti, e quello che imparo strada facendo:
-      cloud, AI e codice, senza fronzoli. Iscriviti e il primo numero ti arriva per posta.
-    </span>
+    <span class="eyebrow">{t.eyebrow} {meta.authorHandle} · {t.eyebrowAfter}</span>
+    <span class="title">{t.title}</span>
+    <span class="text">{t.text}</span>
     <span class="foot">
       <span class="url">smzstudio.substack.com</span>
-      <span class="cta">Iscriviti gratis</span>
+      <span class="cta">{t.cta}</span>
     </span>
   </span>
 </a>

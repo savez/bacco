@@ -1,21 +1,14 @@
 ---
-const features = [
-  { title: 'Registri in due passi', body: "Prima cos'è (foto, tipo, nome), poi la decidi: la bevi adesso o la metti in cantina con il contatore." },
-  { title: 'Ritrovi tutto', body: 'Cerchi per nome, produttore, vitigno, aroma o abbinamento, e filtri per vino o birra, anno e mese.' },
-  { title: 'Una scheda vera', body: "Rosso, Bianco, IPA, Stout… il vitigno scelto da un menu (o scritto a mano), DOCG, DOC, IGT, IGP, annata, gradazione e il contrassegno di Stato da verificare con l'app Trust your wine." },
-  { title: "L'assaggio a chip", body: 'Fruttato, tannico, luppolato… tocchi gli aromi e gli abbinamenti invece di scrivere, e poi li ritrovi con la ricerca.' },
-  { title: 'La mappa delle bevute', body: 'Se vuoi, salva dove eri: Bacco ti mostra i posti dei tuoi brindisi su OpenStreetMap.' },
-  { title: 'Card da condividere', body: 'Una card in stile social con foto, punteggio e note per dire agli amici cosa hai stappato.' },
-]
+import { ui } from '../data/i18n.js'
+const { lang = 'it' } = Astro.props
+const t = ui[lang].features
+const features = t.items
 ---
-
 <section class="section" id="funzioni">
   <div class="container">
-    <span class="eyebrow">Cosa fa</span>
-    <h2 class="section-title">Dal tappo al ricordo.</h2>
-    <p class="section-sub">
-      Pensata per il telefono, mentre la bottiglia è ancora sul tavolo: si apre subito, si usa con una mano.
-    </p>
+    <span class="eyebrow">{t.eyebrow}</span>
+    <h2 class="section-title">{t.title}</h2>
+    <p class="section-sub">{t.sub}</p>
     <div class="grid-3">
       {
         features.map((f) => (
