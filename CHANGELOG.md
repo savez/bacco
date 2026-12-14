@@ -4,6 +4,13 @@ Tutte le modifiche rilevanti del progetto sono documentate in questo file, gener
 [release-please](https://github.com/googleapis/release-please) a partire dai
 [Conventional Commits](https://www.conventionalcommits.org/it/).
 
+## [1.12.3](https://github.com/savez/bacco/compare/v1.12.2...v1.12.3) (2026-12-14)
+
+
+### 📝 Documentazione
+
+* README in inglese ([#51](https://github.com/savez/bacco/issues/51)) ([1246730](https://github.com/savez/bacco/commit/1246730b68b3470763699eb2e7376381ff9926a1))
+
 ## [1.12.2](https://github.com/savez/bacco/compare/v1.12.1...v1.12.2) (2026-10-23)
 
 
